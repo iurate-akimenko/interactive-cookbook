@@ -94,8 +94,9 @@ _Coming with the first release._
 
 ## Author
 
-Iurate Akimenko · [GitHub](https://github.com/iurate-akimenko)
+Iurate Akimenko · [GitHub](https://github.com/iurate-akimenko) · [LinkedIn](https://www.linkedin.com/in/iurate-akimenko)
 
 ## License
 
 Code and documentation: [MIT](LICENSE). Recipe texts in the demo set belong to their authors, see [data/demo](data/demo/README.md).
+
