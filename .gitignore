@@ -1,0 +1,29 @@
+# Private data: screenshots, the full recipe collection, raw survey answers
+*.jpg
+*.jpeg
+*.png
+!docs/**/*.png
+Рецепты.txt
+*.docx
+
+# Pipeline work folders
+tools/ocr/work/
+tools/convert/out/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+allure-results/
+allure-report/
+
+# Node
+node_modules/
+
+# OS and editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

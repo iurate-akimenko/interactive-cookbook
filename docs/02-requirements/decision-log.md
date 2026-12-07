@@ -1,0 +1,27 @@
+# Decision log
+
+Key product and technical decisions, with the alternatives considered and the reasons. Rejected ideas are kept on purpose: they show why the product looks the way it does.
+
+| # | Date | Decision | Alternatives considered | Reason | Status |
+| --- | --- | --- | --- | --- | --- |
+| D-01 | 2026-12-07 | **PWA** for Android | Native Android (Kotlin); cross-platform (Flutter / React Native) | One build for any phone, demo by link, UI automation with Playwright | Accepted |
+| D-02 | 2026-12-07 | **No backend in the MVP**; the AI model is an external helper: the user copies a prompt, gets JSON in a chat and pastes it into the book | Own backend calling an AI model; calling the model from the app with the user's API key | A PWA cannot receive HTTP requests; keeping a server running is not wanted. The JSON Schema acts as the "API contract" | Accepted |
+| D-03 | 2026-12-07 | **Optional demo "inbox" server** (FastAPI) for the portfolio, run locally and in CI only | Permanent hosting; no server at all | Shows a REST API and API tests without hosting costs. Limitation: https book can't call an http server (mixed content) | Not decided |
+| D-04 | 2026-12-07 | **One recipe schema** for the app, import, export, autosave file, prompt and conversion | Separate formats per channel | Single source of truth; prompt and validator can't drift apart (checked by an automated test) | Accepted |
+| D-05 | 2026-12-07 | **Quantities are optional and can be ranges**; the original text is stored with the recipe; a "Needs review" flag with reasons | Strict schema requiring quantities | Real recognised recipes have ranges ("400–450 g"), missing quantities and OCR errors ("74-16 pieces") | Accepted |
+| D-06 | 2026-12-07 | **Multi-recipe entries are split** into separate recipes during conversion | Keep as one entry with a mark | Each recipe must be searchable and editable on its own | Accepted |
+| D-07 | 2026-12-07 | **Deletion via trash**: restore one recipe, "Empty trash" for all; no auto-purge | Permanent deletion | ~900 recipes will be cleaned up by hand; accidental deletion is likely | Accepted |
+| D-08 | 2026-12-07 | **Scaling rounding**: pieces to whole numbers (min 1), grams and millilitres to whole numbers, spoons and cups to ¼ | No rounding | "1.5 eggs" or "133.33 g" are useless in the kitchen | Accepted |
+| D-09 | 2026-12-07 | **Fixed category list**, several per recipe; assigned by the AI model during conversion | Free tags; editable categories | Enough for filtering; keeps the data consistent | Accepted |
+| D-10 | 2026-12-07 | **Screenshots: file names only** | Store images in the app | Hundreds of images bloat browser storage. "Sort out your screenshot mess" noted as a possible product direction | Accepted |
+| D-11 | 2026-12-07 | **Russian and English UI** | Russian only | Wider audience; localisation is a good testing area | Accepted |
+| D-12 | 2026-12-07 | **Research by online survey** instead of interviews, with optional messenger follow-ups | In-person interviews | The author was abroad, far from potential participants | Accepted |
+| D-13 | 2026-12-07 | Help page with a **ready-made prompt** and **import by pasting text** with preview | Import by file only | On a phone, saving JSON from a chat into a file is awkward | Accepted |
+| D-14 | 2026-12-07 | **No "Cooked" mark** | A "Cooked" mark separate from favourites (suggested by research, H6) | Liked → favourites, disliked → trash, the rest is found by search; the personal note covers "tried, so-so" | Rejected |
+| D-15 | 2026-12-07 | **No "Link" / "Author" fields** | Optional source fields with search (research: people remember the blogger) | In all six research stories people remembered the dish or its main ingredient; ingredient search is enough | Rejected |
+| D-16 | 2026-12-07 | **No filter by cooking time**; time shown for reference | Time filter (suggested by R1) | Real cooking time depends heavily on skill | Rejected |
+| D-17 | 2026-12-07 | **Personal note** on a recipe | Ratings | Research: people adapt recipes and want to remember their changes | Accepted |
+| D-18 | 2026-12-07 | **Autosave to a file on the phone** (File System Access API, Chrome); restore from file; manual export with a reminder in Firefox; **Chrome is the primary browser** | Manual export with reminders only | Browser data can be wiped (clearing site data, new phone, storage eviction), and Chrome and Firefox don't share storage. Nobody in the survey chose "only on the phone". Writes on Android are not atomic, so IndexedDB stays primary and the file is a mirror | Accepted |
+| D-19 | 2026-12-07 | Ingredient search by **several ingredients at once** (all must be present) | Single-ingredient search | Research: all 6 respondents searched by what they had at home | Accepted |
+| D-20 | 2026-12-08 | **Promo and stories are dropped** from description and steps during conversion; the original stays in `source.raw_text` | Keep the text as recognised | Calls to like and subscribe, credits, hashtags and personal stories say nothing about the dish and get in the way while cooking | Accepted |
+| D-21 | 2026-12-08 | **Public repository gets a demo set of 30 recipes**, cleaned, with sources listed; the full collection stays local | Publish the full collection | The value of the project is the app, not the data. Recipe texts and photos belong to their authors, so only a small attributed sample is published | Accepted |
