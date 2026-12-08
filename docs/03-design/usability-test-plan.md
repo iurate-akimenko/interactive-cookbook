@@ -1,0 +1,133 @@
+# Usability test plan: low-fi prototype
+
+**Status:** ready for the pilot session · December 2026
+**Related:** [moderator script and task cards](usability-test-script.md) · [notes and report templates](usability-test-templates.md) · [requirements](../02-requirements/requirements.md) · [survey results](../01-research/survey-results.md)
+
+## Why this test
+
+The requirements are a draft until real people try the product: the requirements document says they are finalised after this test. The survey showed *what* people need. This test checks whether the planned screens *let them do it* without help, before any code is written and while changes are still cheap.
+
+## Research questions
+
+| # | Question | Stories | Source |
+| --- | --- | --- | --- |
+| RQ1 | Can people find recipes by the ingredients they have at home? Do they understand that a recipe must contain *all* the ingredients entered? Do they expect "курица" (chicken) to also find "куриное филе" (chicken fillet)? | US-03 | H4, open question "Morphology in ingredient search" |
+| RQ2 | Are the filters and the "Nothing found → Reset" path found and understood? | US-01, US-04 | H1 |
+| RQ3 | Is scaling clear: the ×½…×3 multiplier, the scaled quantities, returning to the original? | US-06 | H5 |
+| RQ4 | Do people understand the "Needs review" mark, its reasons and the "Reviewed" button? | US-09 | H2, finding "incomplete recipes" |
+| RQ5 | Do people feel safe deleting: do they notice "Undo", find the trash, understand that emptying it is permanent? | US-08 | H2 |
+| RQ6 | Can people follow "Recognise from a screenshot" without help, and do they understand the import check (new / already in the book / error)? | US-14, US-12 | H3, H7 |
+| RQ7 | Would they move their own recipes into such a book? What is missing? | — | H3, H8 (attitude only, weak evidence) |
+
+## What is tested
+
+- **Prototype:** Penpot, page "01 Low-fi RU": 16 grey wireframes of an Android phone screen (360×800) linked by 37 click transitions, starting at S01 "Recipe list". The English copies (section 5) are for the portfolio and are not tested.
+- **Language:** Russian, the participants' language.
+- **Data:** recipes from the [demo set](../../data/demo/README.md), so the content looks real.
+
+### Prototype limitations and how the script handles them
+
+| Limitation | Effect | Handling |
+| --- | --- | --- |
+| Text can't be typed | Search fields can't be filled in | S02 already shows chips "курица" and "сметана" and the typed letters "гри". The participant taps the field, and the moderator says: "Imagine you have typed these" |
+| No long press | Bulk selection mode can't be discovered by gesture | T7 first asks *where* the participant would do it (the answer is the data), then the moderator taps the "Брауни" card to open selection mode |
+| Only scripted paths are linked | Tapping elsewhere does nothing. Penpot then flashes the clickable areas, which acts as a hint | Before starting, say that not everything is clickable. Note where people tapped first. Hotspot hints count as "with a hint" |
+| Some screens are fixed states | S04 already contains the query "пахлава" with 2 categories selected; S10 says «Сырники» in trash after any deletion | Tasks T3 and T6 start from these states; T7's mismatch is noted as a prototype artefact, not a finding |
+| Wireframe look | People comment on looks ("it's grey") | Say upfront that it is a sketch and design comes later; ignore remarks about colour |
+
+## Participants
+
+**Number:** 5 (minimum 3), plus 1 pilot. Five people usually reveal most serious problems in a small interface; the goal is to find problems, not to measure.
+
+**Who (screener):**
+
+| Criterion | Required |
+| --- | --- |
+| Cooks at least several times a week | Yes — the target Collector persona |
+| Keeps saved recipes in at least 2 places (screenshots, saved posts, notes, bookmarks, chats) | Yes |
+| Has at least ~30 saved recipes | Preferably; record the number |
+| Has an Android phone | No (the prototype opens in any browser); record it |
+| Has used an AI chat model (ChatGPT, Claude, Gemini…) | No; record it — it matters for T9 |
+| Has seen the prototype or discussed the app's design | Excludes |
+
+**Recruiting.** Survey respondents who agreed to a follow-up (question 11) may take part, but at least 2 participants should be new people: answers from R1–R5 were very similar in wording (see [survey limitations](../01-research/survey-results.md#limitations)). The author (R0) does not take part. The pilot participant can be anyone who cooks.
+
+Participants are coded P1–P5 (the pilot is P0). Codes are not linked to survey codes in published documents.
+
+## Format
+
+- **Moderated, one participant at a time,** 35–45 minutes: introduction 5, tasks 25–30, final questions 5–10.
+- **Think-aloud:** the participant comments on what they see, expect and do.
+- **In person or by video call.** Best: the participant opens the prototype link on their own phone (Penpot view mode) and shares the screen, or the moderator watches over their shoulder. Fallback: a laptop with screen sharing, the participant clicks.
+- **Recording:** screen and audio, only with consent. Without consent — notes only.
+- **Roles:** the moderator leads the session. A note-taker is optional; if there is none, the moderator takes short notes and fills in the template from the recording right after the session.
+
+## Tasks
+
+The full wording to read to participants is in the [script](usability-test-script.md). Expected paths use screen IDs from the prototype.
+
+| # | Task (short) | Start | Expected path | Success criterion | RQ |
+| --- | --- | --- | --- | --- | --- |
+| T1 | Find what you can cook from chicken and sour cream | S01 | Ingredient field → S02 | Taps the ingredient field (not the title search) and explains that the results contain both ingredients | RQ1 |
+| T2 | Show only baking and desserts | S01 | "Категории" → S03 → select → "Показать 64" | Opens the filter, selects two categories, applies | RQ2 |
+| T3 | Nothing found — get back to all recipes | S04 | "Сбросить фильтры" or "Сбросить всё" → S01 | Resets without going through the filter sheet again | RQ2 |
+| T4 | Twice as many guests: how much cottage cheese? | S06 | "×2" → S07, reads 1000 g; then "Сбросить" → S06 | Names 1000 g and returns to the original amounts | RQ3 |
+| T5 | What does the "!" mark mean? Deal with the "Манник" recipe | S01 | "Манник" card → S08 → reads the reason → "✓ Проверено" → S01 | Explains the mark and the reason in their own words, marks it reviewed | RQ4 |
+| T6 | Delete this recipe… now get it back | S06 | "⋮" → S09 → "Удалить" → S10 → "ОТМЕНИТЬ" → S01 | Deletes and uses "Undo" within the snackbar | RQ5 |
+| T7 | Delete several recipes at once | S01 | (says where) → moderator opens S11 → "Удалить (3)" → S10 | Understands the selection screen and the count on the button | RQ5 |
+| T8 | A recipe deleted days ago — find it; then empty the trash | S01 | "☰" → S05 → "Корзина" → S12 → "Восстановить"; "Очистить корзину" → S13 | Finds the trash and the restore action; explains what the dialog warns about | RQ5 |
+| T9 | Add a recipe from a screenshot with an AI model | S01 | "+" → S14 → explains 3 steps → "Вставить результат" → S15 → "Проверить" → S16 → "Импортировать (2)" | Retells the 3 steps; explains which recipes will be added and why «Манник» won't | RQ6 |
+
+If time runs short, skip T3 and T7 (marked optional in the script). Task order is fixed: early tasks are simpler, and T5 and T6 rely on screens seen earlier.
+
+## What is measured
+
+| Measure | How | Scale |
+| --- | --- | --- |
+| Task success | Observed | **S** — success without help · **H** — with a hint (moderator hint or Penpot hotspot flash) · **F** — failed or gave up |
+| Path deviations | Number of wrong taps and returns; first tap recorded separately | Count |
+| Ease | After each task: "Насколько легко или трудно было это сделать?" | SEQ, 1 (very difficult) – 7 (very easy) |
+| Comprehension | Follow-up question in T1, T4, T5, T8, T9 | Correct / partly / wrong |
+| Quotes | Verbatim, especially surprise, doubt, "I expected…" | — |
+| Time on task | From the recording, for reference only | Seconds; not compared between participants (think-aloud slows people down) |
+
+With 3–5 participants, results are reported as counts ("3 of 5"), not percentages, the same as in the survey.
+
+## From observations to decisions
+
+Each problem gets an ID (UT-01…), the screens and stories it affects, the participants who hit it, and a severity:
+
+| Severity | Meaning |
+| --- | --- |
+| 4 — critical | Task failed; the participant could not continue or lost data in their own understanding |
+| 3 — major | Task completed only with a hint, or with a wrong belief (e.g. thinks deletion is permanent) |
+| 2 — minor | Hesitation, a wrong tap with quick recovery |
+| 1 — cosmetic | Wording or layout remark without effect on the task |
+
+**Decision rules:**
+
+- Severity 3–4, or the same problem in 2 or more participants → fix in the design before hi-fi.
+- A problem that changes a story or an acceptance criterion → update [requirements.md](../02-requirements/requirements.md) and log the reason in the [decision log](../02-requirements/decision-log.md).
+- RQ1 also closes the open question on morphology in ingredient search: if at least 2 participants expect "курица" to find "куриное филе", stem matching or synonyms move into the MVP.
+- Wishes for new features are recorded but don't enter the MVP automatically; they are weighed against the MVP scope like the survey wishes were.
+
+## Ethics and data
+
+- Verbal consent before the session: what is recorded, why, that the prototype is being tested and not the person, and that they can stop at any time.
+- Recordings and raw notes stay with the author and are not published, like the raw survey answers. Published: the aggregated results, problems and short translated quotes signed P1–P5.
+- Recordings are deleted after the report is finished.
+
+## Preparation checklist
+
+- [ ] Rename the Penpot file (currently "New File 2") and make a view-only share link to the prototype.
+- [ ] Open the link on a phone and check every transition used in T1–T9.
+- [ ] Pilot session with P0; adjust task wording and timing.
+- [ ] Print or prepare the task cards from the script.
+- [ ] Prepare one notes sheet per participant from the templates.
+- [ ] Schedule 3–5 sessions within one week, so the prototype doesn't change between sessions.
+
+## Deliverables
+
+- `usability-test-report.md`: results, problems, decisions (structure in the [templates](usability-test-templates.md)).
+- Updated requirements and decision log.
+- Updated low-fi screens, then hi-fi.

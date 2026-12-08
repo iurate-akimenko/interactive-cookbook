@@ -54,7 +54,9 @@ The project follows a design thinking process. Ideas formed before the research 
 | | [Decision log](docs/02-requirements/decision-log.md) | Ongoing |
 | | [Initial data conversion spec](docs/02-requirements/recipe-conversion-spec.md) | Done |
 | Data | [Demo recipe set: 30 cleaned recipes with sources](data/demo/README.md) | Done |
-| Design | Penpot prototype, usability test plan and report | Planned |
+| Design | Penpot prototype: low-fi wireframes of the key flows (16 screens in Russian, 6 in English) | In progress |
+| | [Usability test plan](docs/03-design/usability-test-plan.md), [moderator script and task cards](docs/03-design/usability-test-script.md), [notes and report templates](docs/03-design/usability-test-templates.md) | Ready for pilot |
+| | Usability test report | Planned |
 | Testing | Test strategy, checklists, test cases, traceability matrix, bug reports (GitHub Issues), test summary report | Planned |
 
 ## Tech stack
