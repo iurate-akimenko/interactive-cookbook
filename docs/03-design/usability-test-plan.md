@@ -21,7 +21,7 @@ The requirements are a draft until real people try the product: the requirements
 
 ## What is tested
 
-- **Prototype:** Penpot, page "01 Low-fi RU": 16 grey wireframes of an Android phone screen (360×800) linked by 37 click transitions, starting at S01 "Recipe list". The English copies (section 5) are for the portfolio and are not tested.
+- **Prototype:** Penpot, page "01 Low-fi RU": 16 grey wireframes of an Android phone screen (360×800) linked by 38 click transitions, starting at S01 "Recipe list". The English copies (section 5) are for the portfolio and are not tested.
 - **Language:** Russian, the participants' language.
 - **Data:** recipes from the [demo set](../../data/demo/README.md), so the content looks real.
 
