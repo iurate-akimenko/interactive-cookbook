@@ -9,7 +9,7 @@ Fill in during the session; finish from the recording on the same day.
 ```markdown
 # P1 · usability session
 
-Date · in person / video · device: own phone / laptop · recorded: yes / no
+Date · in person / video · device: own phone (Android / iOS) / laptop · recorded: yes / no
 Moderator · note-taker
 
 ## Profile (warm-up)
@@ -47,6 +47,14 @@ What they did · where they hesitated · hints given · quotes (verbatim)
 ## Problems noticed (draft)
 - [screen] what happened → why it matters
 ```
+
+### Pilot (P0) check
+
+After the pilot session, note separately before running P1–P5:
+- Total duration (target 35–45 min) and which tasks ran long.
+- Any task wording or moderator prompt that confused the participant or gave away a button label.
+- Technical snags on the phone: flow switching (`RU · T3`, `RU · T4/T6`), hotspot flashes, or browser chrome covering bottom items (e.g. "Манник" on S01).
+- Decision: if the script or prototype changes after P0, keep P0 notes for reference only and exclude P0 from the P1–P5 results sheet.
 
 ## Results sheet (all participants)
 

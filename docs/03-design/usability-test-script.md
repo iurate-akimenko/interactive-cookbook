@@ -68,12 +68,13 @@ After each task ask the SEQ question:
 >
 > *You feel like baking something sweet. Make the list show only baking and desserts.*
 
-- Success: S03 opened, both categories understood as selected, "Показать 64" tapped.
+- When S03 opens: «Представьте, что вы уже выбрали „Выпечка“ и „Десерты“» *(Imagine you've already selected "Baking" and "Desserts")* — the two categories are pre-selected in the mock-up and not clickable.
+- Success: S03 opened, both categories understood as selected, "Показать 64" tapped (returns to the unfiltered S01; the task ends there).
 - On S03 ask: «Если выбраны две категории, что попадёт в список?» *(If two categories are selected, what will be in the list?)* — expected: either of them.
 
 ### T3. Nothing found · start S04 · *optional*
 
-The moderator opens S04.
+The moderator opens S04 (flow `RU · T3 (S04 Ничего не найдено)`).
 
 > Вы искали пахлаву среди выпечки и десертов, и ничего не нашлось. Вернитесь ко всем рецептам.
 >
@@ -83,7 +84,7 @@ The moderator opens S04.
 
 ### T4. More guests · start S06
 
-The moderator opens S06.
+The moderator opens S06 (flow `RU · T4/T6 (S06 Рецепт)`).
 
 > Вы собираетесь готовить сырники, но гостей будет вдвое больше, чем обычно. Сколько понадобится творога?
 >
@@ -102,11 +103,11 @@ The moderator opens S06.
 - Ask about the mark *before* they open the recipe; record the guess.
 - Success: opens "Манник" (→ S08), explains the reason in their own words, taps "✓ Проверено" (→ S01).
 - **Follow-up:** «Что изменится после нажатия на эту кнопку?» *(What will change after you tap this button?)* — expected: the mark disappears; the recipe text doesn't change.
-- Note whether they look at the original text below and whether they want to fix the recipe instead.
+- Note whether they look at the original text below and whether they want to fix the recipe instead. The "Исходный текст" button inside the banner isn't linked: if they tap it, let them know they can scroll down to see the original text, and don't count the hotspot flash as a wrong tap or a hint.
 
 ### T6. Deleting by mistake · start S06
 
-The moderator opens S06.
+The moderator opens S06 (flow `RU · T4/T6 (S06 Рецепт)`).
 
 > Этот рецепт вам больше не нужен — удалите его.
 >
@@ -137,7 +138,7 @@ After S10 appears, right away:
 >
 > *A few days ago you deleted the syrniki recipe, and now you need it again. Find it.*
 
-- Success: "☰" (→ S05) → "Корзина" (→ S12), points at "Восстановить".
+- Success: "☰" (→ S05) → "Корзина" (→ S12), points at or taps "Восстановить". "Восстановить" isn't linked: if they tap it, say «Отлично, рецепт вернулся в книгу» *(Great, the recipe is back in the book)* and don't count the hotspot flash as a wrong tap or a hint.
 - Then: «Теперь удалите всё, что там лежит, насовсем» *(Now delete everything in there for good)* — "Очистить корзину" (→ S13).
 - **Follow-up on S13:** «Что произойдёт, если нажать „Удалить“? Можно ли будет вернуть?» *(What will happen if you tap "Delete"? Can it be undone?)* Then "Отмена".
 
@@ -147,8 +148,8 @@ After S10 appears, right away:
 >
 > *You have a screenshot of a khinkali recipe from Instagram in your gallery. Add this recipe to the book. You can use a chatbot such as ChatGPT.*
 
-- Success: "+" (→ S14). Ask them to retell the 3 steps in their own words before tapping anything.
-- «Представьте, что вы всё сделали в чат-боте и скопировали ответ» *(Imagine you've done everything in the chatbot and copied the answer)* — "Вставить результат" (→ S15) → "Проверить" (→ S16).
+- Success: "+" (→ S14). Ask them to retell the 3 steps in their own words before tapping anything. "Копировать промпт" isn't linked: if they tap it, don't count the hotspot flash as a wrong tap or a hint.
+- «Представьте, что вы распознали в чат-боте сразу несколько скриншотов и скопировали ответ» *(Imagine you've recognised several screenshots in the chatbot and copied the answer)* — "Вставить результат" (→ S15) → "Проверить" (→ S16).
 - **Follow-up on S16:** «Что сейчас произойдёт с каждым рецептом? Почему с манником так?» *(What will happen to each recipe now? Why is Mannik like that?)* Then "Импортировать (2)".
 - Note: do they understand what a "промпт" (prompt) is; would they actually do this with a chatbot.
 
