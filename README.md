@@ -20,7 +20,7 @@ The project started from a real case: about 1,150 screenshots of recipes, recogn
 - **Find recipes fast** — by title, or by several ingredients you have at home at once; filter by category, favourites and "needs review".
 - **Clean up the collection** — delete in bulk, restore from the trash, review recipes flagged during recognition.
 - **Add recipes without typing** — copy a ready-made prompt, give it and a screenshot to any AI model, paste the JSON back. Import validates every recipe and explains errors in plain words.
-- **Cook comfortably** — scale servings with sensible rounding (no "1.5 eggs"), keep a personal note on each recipe.
+- **Cook comfortably** — scale ingredients with sensible rounding (no "1.5 eggs"), keep a personal note on each recipe.
 - **Never lose data** — works offline; autosaves the whole book to a file on the phone (Chrome); export and import for backups.
 - **Russian and English UI.**
 

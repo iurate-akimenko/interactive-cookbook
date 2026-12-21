@@ -37,13 +37,13 @@ The MVP covers search, cleaning up the collection, moving recipes in via an AI m
 
 **In the MVP:**
 
-- recipe list; search by name and by several ingredients at once; filters by category, favourites and the "Needs review" flag;
-- recipe view; scaling servings;
+- recipe list; search by title and by several ingredients at once; filters by category, favourites and the "Needs review" flag;
+- recipe view; scaling ingredients by multiplier (blocked until reviewed);
 - favourites;
 - deletion to trash (one by one and in bulk), restore, emptying the trash;
-- the "Needs review" flag with reasons, and a "Reviewed" action;
+- the "Needs review" flag with reasons, "Reviewed" action and review session flow;
 - adding and editing recipes manually; a personal note on a recipe;
-- JSON import (file or pasted text) with preview and clear errors; JSON export;
+- adding recipes via an AI model (copy/view prompt, paste JSON) and database backup/restore (save/load `.json` database) with preview and clear errors;
 - help with instructions and a ready-made prompt for an AI model;
 - autosave to a file and restore from it (Chrome); backup reminder (Firefox);
 - UI in Russian and English.
@@ -64,7 +64,9 @@ The MVP covers search, cleaning up the collection, moving recipes in via an AI m
 | Editing the category list | Out of MVP | A fixed list is enough |
 | A "Cooked" mark | Rejected | Liked → favourites, disliked → trash, the rest is found by search |
 | "Link" and "Author" fields | Rejected | In every research story people remembered the dish or its main ingredient |
-| Filter by cooking time | Rejected | Real time depends heavily on skill; time is shown for reference only |
+| Filter by cooking time | Rejected | Real cooking time depends heavily on skill; time is shown for reference only |
+| Search in personal notes | Rejected | Notes hold cooking tweaks (e.g. "add an extra egg when doubling"), not search keywords; searching them adds noise to title results |
+| Servings stepper (`− N +`) and separate yield field | Rejected | Portion size is subjective; universal multipliers (`×½…×3`) work consistently for all recipes, and any yield from an original recipe goes into the personal note |
 
 ## List, search and filters
 
@@ -75,13 +77,13 @@ As a user, I want to see a list of my recipes so that I can choose what to cook.
 - **AC-01.1** The list shows all recipes except those in the trash. A recipe card shows the title, categories, a favourite icon and a "Needs review" icon.
 - **AC-01.2** By default the list is sorted alphabetically by title. A "Newest first" sort by date added is available.
 - **AC-01.3** The number of recipes in the current results is shown above the list.
-- **AC-01.4** If there are no recipes, a hint is shown with "Import" and "Add recipe" buttons. If nothing matches the query, "Nothing found" is shown with a "Reset filters" button.
+- **AC-01.4** If there are no recipes, a hint is shown with "Load recipe database" and "Add recipe" buttons. If nothing matches the query, "Nothing found" is shown: when filters are active, "Reset filters" clears categories/marks while keeping the search query, and "Reset all" clears both search and filters.
 
 ### US-02. Search by title
 
 As a user, I want to find a recipe by part of its title so that I don't have to scroll the whole list.
 
-- **AC-02.1** Search matches a substring in the title and in the personal note, case-insensitively. The Russian letters "ё" and "е" are treated as equal.
+- **AC-02.1** Search matches a substring in the title only (not in the personal note), case-insensitively. The Russian letters "ё" and "е" are treated as equal.
 - **AC-02.2** Results update as the user types, without a "Search" button.
 - **AC-02.3** Leading and trailing spaces are ignored. An empty query shows the whole list.
 
@@ -90,7 +92,7 @@ As a user, I want to find a recipe by part of its title so that I don't have to 
 As a user, I want to enter several ingredients I have at home and see recipes that contain all of them.
 
 - **AC-03.1** Ingredients are added as separate chips. Any chip can be removed.
-- **AC-03.2** A recipe matches if, for every chip, it has an ingredient whose name contains the chip text. Comparison is case-insensitive, "ё" = "е".
+- **AC-03.2** A recipe matches if, for every added chip, it has an ingredient whose name contains the chip text. Comparison is case-insensitive, "ё" = "е". Uncommitted text currently being typed filters only the suggestion list, not the recipe list.
 - **AC-03.3** While typing a chip, suggestions come from ingredient names present in the book.
 - **AC-03.4** Ingredient search combines with title search and filters using AND.
 
@@ -110,20 +112,20 @@ As a user, I want to narrow the list by categories and marks so that I find what
 
 As a user, I want to see the whole recipe on one screen so that I can cook from it.
 
-- **AC-05.1** The recipe screen shows: title, categories, description, yield and time (time is shown as reference, labelled "according to the recipe"), ingredient groups, steps, personal note.
+- **AC-05.1** The recipe screen shows: title, categories, description, cooking time (if present, shown as reference labelled "according to the recipe"; hidden when absent), ingredient groups, steps, personal note. There is no separate yield field; if an original recipe stated a yield, it is placed in the personal note.
 - **AC-05.2** An ingredient is shown as quantity, unit in the UI language, name and note: "400–450 g flour". For `to_taste` — "salt — to taste". An ingredient without a quantity shows the name only.
 - **AC-05.3** If there are no steps, "No steps given" is shown instead. If there are no ingredients — "No ingredients given".
-- **AC-05.4** The "Original text" block is collapsed by default. It contains the recipe's original text and the screenshot file names.
-- **AC-05.5** Available actions: "Add to favourites", "Edit", "Delete", and for a flagged recipe — "Reviewed" (US-09).
+- **AC-05.4** The "Original text" block (source text and screenshot file names) is collapsed behind a button/spoiler by default on reviewed recipes. On a recipe flagged "Needs review", it can also be opened directly from the review banner, and collapses automatically once the recipe is marked reviewed.
+- **AC-05.5** Header actions are shown directly without an overflow menu (`⋮`), ordered left-to-right as "Delete", "Add to favourites", "Edit". For a flagged recipe, "Reviewed", "Edit" and "Original text" are also shown in the review banner (US-09).
 
-### US-06. Scaling servings
+### US-06. Scaling ingredients
 
-As a user, I want to scale ingredients to a different number of servings so that I don't have to calculate in my head.
+As a user, I want to scale ingredient quantities so that I don't have to calculate in my head.
 
-- **AC-06.1** If the yield is a single number, the number of servings or pieces is changed with "−" and "+" buttons, from 1 to 99.
-- **AC-06.2** If the yield is missing or a range, a multiplier is available: ×½, ×1, ×1½, ×2, ×3.
+- **AC-06.1** Every reviewed recipe provides a "Scale ingredients" multiplier bar: ×½, ×1, ×1½, ×2, ×3. There is no separate servings stepper.
+- **AC-06.2** Scaling is disabled on recipes flagged "Needs review" (US-09) with a note "Review the recipe first", so OCR errors are not multiplied.
 - **AC-06.3** Quantities are scaled and rounded by the rules in "Data model".
-- **AC-06.4** A label "Scaled to N servings" or "×2" and a "Reset" button are shown above the ingredients.
+- **AC-06.4** When a multiplier other than ×1 is active, a label "Scaled ×2" and a "Reset" button are shown above the ingredients. Tapping either "Reset" or "×1" returns to the original quantities.
 - **AC-06.5** Scaling does not change the stored recipe. When reopened, the recipe shows the original quantities.
 
 ## Favourites, trash and review
@@ -140,22 +142,23 @@ As a user, I want to mark recipes I liked so that I can quickly find proven ones
 
 As a user, I want to delete unnecessary recipes, including in bulk, and be able to bring back something deleted by mistake.
 
-- **AC-08.1** "Delete" on the recipe screen immediately moves the recipe to the trash. A notification "Recipe moved to trash" with an "Undo" button is shown for 5 seconds.
+- **AC-08.1** "Delete" on the recipe screen immediately moves the recipe to the trash. A notification "Recipe moved to trash" with an "Undo" button is shown for 5 seconds. Tapping "Undo" restores the recipe and shows a brief confirmation "Recipe restored" for 2–3 seconds.
 - **AC-08.2** A long press on a card enters selection mode with "Select all" (all recipes in the current results) and "Delete (N)", where N is the number selected.
 - **AC-08.3** A recipe in the trash does not appear in the list, search, favourites or ingredient suggestions.
 - **AC-08.4** The "Trash" screen shows deleted recipes with the deletion date, most recently deleted first, and their total number.
 - **AC-08.5** "Restore" brings the recipe back with all its data, including the favourite mark and personal note.
-- **AC-08.6** "Empty trash" asks for confirmation showing the number of recipes. After confirmation the recipes are deleted permanently, including from the autosave file.
+- **AC-08.6** "Empty trash" asks for confirmation showing the number of recipes and stating that the autosave file will be updated (overwritten without those recipes, never deleted). After confirmation the recipes are deleted permanently and the autosave file is rewritten.
 - **AC-08.7** The trash is never emptied automatically.
 
 ### US-09. Reviewing recognised recipes
 
 As a user, I want to see which recognised recipes are worth checking and why, so that I can clean up the collection.
 
-- **AC-09.1** A recipe flagged "Needs review" has an icon on its card, and its screen shows the reasons in plain words, for example "No cooking steps", "Some ingredients have no quantity", "Suspicious number — compare with the original text".
+- **AC-09.1** A recipe flagged "Needs review" has an icon on its card, and its screen shows a review banner with the reasons in plain words (e.g. "No cooking steps", "Some ingredients have no quantity", "Suspicious number — compare with the original text") and actions: "Reviewed", "Edit" and "Original text".
 - **AC-09.2** The "Needs review" filter button shows the number of such recipes.
-- **AC-09.3** The "Reviewed" button removes the flag and clears the reasons; the recipe disappears from the filter.
+- **AC-09.3** Tapping "Reviewed" removes the flag, clears the reasons, collapses the original text behind a button/spoiler and **keeps the user on the current recipe screen**. When the recipe was opened from an active "Needs review" filter session and more unreviewed recipes remain, a prompt asks "Review next? Yes / No" so the user can move straight to the next flagged recipe or stay on the current one.
 - **AC-09.4** Editing alone does not remove the flag. The edit form has a "Recipe reviewed" checkbox, unchecked by default.
+- **AC-09.5** While `needs_review` is true, ingredient scaling is disabled (AC-06.2).
 
 ## Adding and editing manually
 
@@ -163,7 +166,7 @@ As a user, I want to see which recognised recipes are worth checking and why, so
 
 As a user, I want to type a recipe myself so that I can save something that isn't worth recognising.
 
-- **AC-10.1** The form has fields: title (required, 1–200 characters), description, categories (several), yield (a number or a range and a unit: servings, pieces or custom), time in minutes, ingredient groups, steps, personal note.
+- **AC-10.1** The form has fields: title (required, 1–200 characters), description, categories (several), time in minutes, ingredient groups, steps, personal note.
 - **AC-10.2** An ingredient has: name (required), quantity "from" and "to" (optional; one number means "from" = "to"), unit from the dictionary, a "to taste" mark, a note. The "to taste" mark clears and disables the quantity.
 - **AC-10.3** Ingredient groups, ingredients and steps can be added, removed and moved with "up" and "down" buttons.
 - **AC-10.4** Quantity accepts integers and fractions: "2", "0,5", "0.5", "1/2". Errors are checked on save: empty title, quantity not greater than zero, "from" greater than "to", non-numeric value. The message is shown next to the field and saving is blocked.
@@ -176,38 +179,40 @@ As a user, I want to fix recipes, especially after recognition, and add my own n
 
 - **AC-11.1** "Edit" opens the same form filled with the current data. Saving updates the recipe and its modification date.
 - **AC-11.2** Leaving the form with unsaved changes asks "Discard changes?".
-- **AC-11.3** The original text and screenshot names are not editable in the form.
+- **AC-11.3** The original text and screenshot names are shown as a read-only reference panel on the edit form (so the user can compare while fixing ingredients or steps), and are not editable.
 - **AC-11.4** The review flag is removed only via the "Recipe reviewed" checkbox (AC-09.4).
 
 ## Import, export, AI model and help
 
-### US-12. Importing recipes
+### US-12. Loading and importing recipes
 
-As a user, I want to load recipes from JSON so that I can move in the initial collection and recipes recognised by an AI model.
+As a user, I want to load recipes from JSON so that I can restore a recipe database backup or add recipes recognised by an AI model.
 
-- **AC-12.1** Two ways: choose a `.json` file or paste JSON text into a field.
+- **AC-12.1** Two separate entry points: "Load recipe database" in the menu (choosing a `.json` database file) and "Paste result" inside "Add recipe → Recognise from a screenshot" (pasting JSON text from an AI chat).
 - **AC-12.2** Accepted: the `cookbook-export` format (see "Data model"), a single recipe or an array of recipes without the wrapper. A Markdown code fence around the JSON (` ```json … ``` `), in which AI models usually return answers, is ignored.
-- **AC-12.3** Each recipe is validated against the schema before saving. The preview shows how many recipes are new, how many match existing ones by `id`, how many have errors, and the list of titles.
-- **AC-12.4** For a recipe with an error, its number, title and the problem field are shown in plain words: "Recipe 3 'Mannik': ingredient 'soda' has 'from' greater than 'to'". "Import valid (N)" saves only recipes without errors.
-- **AC-12.5** A recipe whose `id` matches an existing one (including one in the trash) is left unchanged by default. The "Replace existing" option is off by default.
+- **AC-12.3** Each recipe is checked before saving. The preview shows how many recipes are new, how many match existing ones (by `id` or as a possible duplicate), how many have structural errors, and the list of titles.
+- **AC-12.4** Only structural/schema errors block import (invalid JSON, missing title, wrong field types); for each rejected recipe, its number, title (if present) and the problem are shown in plain words, and "Import valid (N)" saves the rest. Content or numeric anomalies (such as an inverted range "from" > "to" or an unrecognised unit) do NOT block import: the affected amount/unit is set to `null` (preserving `raw`) and the recipe is imported with `needs_review: true` and the corresponding reason code.
+- **AC-12.5** Two duplicate cases are handled distinctly:
+  - **Same `id`** (e.g. loading a backup or re-running conversion, including recipes in the trash): left unchanged by default; the "Replace existing" option is off by default.
+  - **Possible duplicate without matching `id`** (same normalised title or ≥80% matching ingredients): highlighted in the preview with a choice per recipe — **Skip** or **Add as "Title (2)"** (sequential number; the user is explicitly notified of the renamed title).
 - **AC-12.6** A recipe without `id` gets a new one; without a source — source "import". Favourite mark, personal note and review flag are taken from the file.
 
-### US-13. Export
+### US-13. Saving the recipe database (backup)
 
-As a user, I want to export the whole book to a file so that I can make a backup or move it to another device.
+As a user, I want to save the whole recipe database to a file so that I can make a backup or move it to another device.
 
-- **AC-13.1** Export saves all recipes, including the trash, in the `cookbook-export` format to `cookbook-YYYY-MM-DD.json`.
-- **AC-13.2** The chain "export → clear browser data → import" restores the book without loss: every field of every recipe matches the original.
-- **AC-13.3** The date of the last export is stored and shown in settings.
+- **AC-13.1** "Save recipe database" in the menu saves all recipes, including the trash, in the `cookbook-export` format to `cookbook-YYYY-MM-DD.json`.
+- **AC-13.2** The chain "save database → clear browser data → load database" restores the book without loss: every field of every recipe matches the original.
+- **AC-13.3** The date of the last backup is stored and shown in settings.
 
 ### US-14. Adding a recipe via an AI model
 
 As a user, I want to move a recipe from a screenshot without typing: give the screenshot to an AI model and paste the result into the book.
 
-- **AC-14.1** The add screen has "Recognise from a screenshot": three-step instructions and a "Copy prompt" button.
-- **AC-14.2** The prompt is built from the same schema version that validates import. It contains the rules (invent nothing, don't correct numbers, flag anything doubtful, split several recipes on one screenshot), the unit and category lists and an example result.
+- **AC-14.1** The "+" ("Add recipe") screen offers only "Recognise from a screenshot" (three-step instructions) and "Add manually" — file-based database backups live in the menu (US-12, US-13). Step 1 provides both "Copy prompt" and "View prompt" (which displays the full prompt text with a "Copy prompt" button inside). Step 3 directs the user to tap "Paste result" below to open the paste field.
+- **AC-14.2** The prompt is built from the same schema version that validates import. It contains the rules (invent nothing, don't correct numbers, flag anything doubtful, split several recipes on one screenshot, put any yield mentioned in the original text into `personal_note`), the unit and category lists and an example result.
 - **AC-14.3** The prompt is in the UI language; recipes are saved in their original language.
-- **AC-14.4** After copying the prompt, a "Paste result" button opens import by pasting (US-12).
+- **AC-14.4** After copying the prompt, a "Paste result" button opens the paste-JSON screen (US-12).
 - **AC-14.5** Automated test: the example result from the prompt passes import validation without errors.
 
 ### US-15. Help
@@ -249,7 +254,7 @@ As a user, I want to choose the UI language and see the state of my data.
 
 ## Data model
 
-Recipe schema v1.0 is shared by the app, import, export, the autosave file, the prompt and the conversion of the initial collection. Changes from the v0.1 draft: `tags` replaced by `categories`; `personal_note` and `deleted_at` added.
+Recipe schema v1.0 is shared by the app, import, export, the autosave file, the prompt and the conversion of the initial collection. Changes from the v0.1 draft: `tags` replaced by `categories`; `personal_note` and `deleted_at` added; `yield` removed (any yield mentioned in an original recipe is written into `personal_note`).
 
 ```jsonc
 {
@@ -258,12 +263,6 @@ Recipe schema v1.0 is shared by the app, import, export, the autosave file, the 
   "title": "string",                     // 1..200 characters
   "description": "string | null",
   "categories": ["baking", "desserts"],  // codes from the list below; [] = "No category"
-  "yield": {
-    "amount": { "min": 6, "max": 6 } | null,
-    "unit": "servings | pcs | other",
-    "unit_text": "string | null",
-    "raw": "string | null"
-  } | null,
   "time": { "min_minutes": 240, "max_minutes": 240 } | null,  // reference only
   "ingredient_groups": [
     { "title": "string | null",
@@ -310,7 +309,7 @@ Exchange file (export, import, autosave): `{ "format": "cookbook-export", "schem
 | `drinks` | Напитки | Drinks |
 | `snacks` | Закуски | Snacks |
 
-**Scaling rules.** Factor = selected servings / recipe yield, or the selected multiplier. Both ends of a range are scaled; if they are equal after rounding, a single number is shown.
+**Scaling rules.** Factor = the selected multiplier (×½, ×1, ×1½, ×2, ×3). Scaling is unavailable while `needs_review` is true. Both ends of a range are scaled; if they are equal after rounding, a single number is shown.
 
 | Units | Rounding | Example |
 | --- | --- | --- |

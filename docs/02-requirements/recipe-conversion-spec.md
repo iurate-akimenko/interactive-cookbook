@@ -2,7 +2,7 @@
 
 A task for Claude Code. Goal: turn the text collection (826 records recognised from about 1,150 screenshots) into a JSON file in the cookbook's import format. The book loads its initial data through the same import.
 
-**Status:** v1.0, aligned with recipe schema v1.0 in [requirements.md](requirements.md#data-model). The conversion must use exactly the same schema as the app. Changes from v0.1: `tags` replaced by `categories` assigned during conversion; `personal_note` and `deleted_at` added.
+**Status:** v1.0, aligned with recipe schema v1.0 in [requirements.md](requirements.md#data-model). The conversion must use exactly the same schema as the app. Changes from v0.1: `tags` replaced by `categories` assigned during conversion; `personal_note` and `deleted_at` added; `yield` removed (any original yield line is recorded in `personal_note`).
 
 The recipes are in Russian, so the input formats, unit spellings and golden-set examples below are in Russian.
 
@@ -43,12 +43,6 @@ The same format is used for the public demo set (`data/demo/recipes-demo.txt`, 3
   "title": "string",                  // required, 1..200 characters
   "description": "string | null",     // intro text, serving tips
   "categories": ["baking"],           // codes from the category list; [] = no category
-  "yield": {                          // null if not given
-    "amount": { "min": 6, "max": 6 } | null,
-    "unit": "servings | pcs | other",
-    "unit_text": "string | null",     // for other: "банок", "л", etc.
-    "raw": "string"                   // original yield line
-  } | null,
   "time": { "min_minutes": 240, "max_minutes": 240 } | null,  // total cooking time
   "ingredient_groups": [
     {
@@ -66,7 +60,7 @@ The same format is used for the public demo set (`data/demo/recipes-demo.txt`, 3
     }
   ],
   "steps": [ { "order": 1, "text": "string" } ],
-  "personal_note": null,
+  "personal_note": "string | null",   // original yield line if present, else null
   "is_favorite": false,
   "needs_review": true,
   "review_reasons": ["no_steps"],
@@ -182,10 +176,10 @@ What stays: what the dish is like, serving and storage tips, substitutions, warn
 
 **Yield and time**
 
-- Yield: "Кол-во порций: 20", "Ингредиенты 6 порций" → `servings`; "получается 14-16 штук" → `pcs`.
+- Yield: there is no separate `yield` field (see D-24). If the source text states a yield ("Кол-во порций: 20", "Ингредиенты 6 порций", "получается 14-16 штук"), write that line into `personal_note` verbatim. If the yield line contains an invalid range (`min > max`, e.g. "74-16 штук"), still flag `suspicious_number`.
 - Time: "Время приготовления: 4 ч" → 240 minutes.
 - Time inside steps ("оставляем на 30—40 минут") does not go into `time`.
-- A range with `min > max` is invalid: `amount: null`, the original line stays in `raw`, flag `suspicious_number`.
+- A range with `min > max` in ingredients or time is invalid: `amount: null`, the original line stays in `raw`, flag `suspicious_number`.
 
 **Ingredients**
 
@@ -281,7 +275,6 @@ The first four source records are used as reference tests for the pipeline (pyte
   "title": "Чебуреки",
   "description": "Тонкое хрустящее тесто, сочная начинка. Это очень вкусно! К чебурекам можно подать сметанный соус (сметана+зелень+чеснок).",
   "categories": ["mains"],
-  "yield": { "amount": null, "unit": "pcs", "unit_text": null, "raw": "Из указанного количества ингредиентов получается 74-16 штук." },
   "time": null,
   "ingredient_groups": [
     { "title": "тесто", "ingredients": [
@@ -302,7 +295,7 @@ The first four source records are used as reference tests for the pipeline (pyte
     ]}
   ],
   "steps": [],
-  "personal_note": null,
+  "personal_note": "Из указанного количества ингредиентов получается 74-16 штук.",
   "needs_review": true,
   "review_reasons": ["no_steps", "suspicious_number"],
   "deleted_at": null
@@ -328,7 +321,7 @@ The first four source records are used as reference tests for the pipeline (pyte
 
 **3. Варенье из яблок с апельсинами:**
 
-- yield 20 servings;
+- `personal_note`: `"Кол-во порций: 20"`;
 - time 240;
 - яблоки 1 kg, апельсины 1 pcs, сахар 1 kg;
 - categories: `preserves`;
@@ -336,7 +329,7 @@ The first four source records are used as reference tests for the pipeline (pyte
 
 **4. Манник:**
 
-- yield 6 servings;
+- `personal_note`: `"Ингредиенты 6 порций"`;
 - манная крупа, сметана, сахар, куриное яйцо — all `amount: null`;
 - сода 0.5 tsp;
 - 6 steps, the third joined from two lines;
