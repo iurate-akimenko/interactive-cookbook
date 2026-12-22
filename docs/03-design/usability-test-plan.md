@@ -21,7 +21,7 @@ The requirements are a draft until real people try the product: the requirements
 
 ## What is tested
 
-- **Prototype:** Penpot, page "01 Low-fi RU": 16 grey wireframes of an Android phone screen (360×800) linked by 38 click transitions, starting at S01 "Recipe list" (`RU · Старт (S01 Список)`), plus moderator jump flows for T3 (`RU · T3 (S04 Ничего не найдено)`) and T4/T6 (`RU · T4/T6 (S06 Рецепт)`). The English copies (section 5) are for the portfolio and are not tested.
+- **Prototype:** Penpot, page "01 Low-fi RU": 16 grey wireframes of an Android phone screen (360×800) linked by 39 click transitions (including `☰ → EN` to English UI), starting at S01 "Recipe list" (`RU · Старт (S01 Список)`), plus moderator jump flows for T3 (`RU · T3 (S04 Ничего не найдено)`) and T4/T6 (`RU · T4/T6 (S06 Рецепт)`). The 6 English screens (section 5) are tested via optional task T10.
 - **Language:** Russian, the participants' language.
 - **Data:** recipes from the [demo set](../../data/demo/README.md), so the content looks real.
 
@@ -31,7 +31,7 @@ The requirements are a draft until real people try the product: the requirements
 | --- | --- | --- |
 | Text can't be typed | Search fields can't be filled in | S02 already shows chips "курица" and "сметана" and the typed letters "гри". The participant taps the field, and the moderator says: "Imagine you have typed these" |
 | No long press | Bulk selection mode can't be discovered by gesture | T7 first asks *where* the participant would do it (the answer is the data), then the moderator taps the "Брауни" card to open selection mode |
-| Only scripted paths are linked | Tapping elsewhere does nothing. Penpot then flashes the clickable areas, which acts as a hint | Before starting, say that not everything is clickable. Note where people tapped first. Hotspot hints count as "with a hint", except when the participant taps a valid unlinked action (`Исходный текст` on S08, `Восстановить` on S12, `Копировать промпт` on S14) |
+| Only scripted paths are linked | Tapping elsewhere does nothing. Penpot then flashes the clickable areas, which acts as a hint | Before starting, say that not everything is clickable. Note where people tapped first. Hotspot hints count as "with a hint", except when the participant taps a valid unlinked action (`Править` / `Оригинал` on S08, `Восстановить` on S12, `Копировать` / `Посмотреть` on S14) |
 | Some screens are fixed states | S03 already has "Выпечка" and "Десерты" pre-selected, and "Показать 64" returns to the unfiltered S01; S04 already contains the query "пахлава" with 2 categories selected; S10 says «Сырники» in trash after any deletion; S15/S16 show 4 imported recipes | On S03 the moderator says to imagine the two categories were just chosen, and ends T2 on "Показать 64"; T3 and T6 start from fixed states; T7's mismatch is noted as a prototype artefact; in T9 the moderator frames the pasted reply as several screenshots |
 | Wireframe look | People comment on looks ("it's grey") | Say upfront that it is a sketch and design comes later; ignore remarks about colour |
 
@@ -69,16 +69,17 @@ The full wording to read to participants is in the [script](usability-test-scrip
 | # | Task (short) | Start | Expected path | Success criterion | RQ |
 | --- | --- | --- | --- | --- | --- |
 | T1 | Find what you can cook from chicken and sour cream | S01 | Ingredient field → S02 | Taps the ingredient field (not the title search) and explains that the results contain both ingredients | RQ1 |
-| T2 | Show only baking and desserts | S01 | "Категории" → S03 (pre-selected) → "Показать 64" | Opens the filter, understands the two selected categories, taps "Показать 64" | RQ2 |
+| T2 | Show only baking and desserts | S01 | "Категории" → S03 (pre-selected) → "Показать 64" | Opens the filter, understands the two selected categories, taps "Показать 64" (note whether they expect full matches first / AND / OR) | RQ2 |
 | T3 | Nothing found — get back to all recipes | S04 | "Сбросить фильтры" or "Сбросить всё" → S01 | Resets without going through the filter sheet again | RQ2 |
-| T4 | Twice as many guests: how much cottage cheese? | S06 | "×2" → S07, reads 1000 g; then "Сбросить" → S06 | Names 1000 g and returns to the original amounts | RQ3 |
-| T5 | What does the "!" mark mean? Deal with the "Манник" recipe | S01 | "Манник" card → S08 → reads the reason → "✓ Проверено" → S01 | Explains the mark and the reason in their own words, marks it reviewed | RQ4 |
-| T6 | Delete this recipe… now get it back | S06 | "⋮" → S09 → "Удалить" → S10 → "ОТМЕНИТЬ" → S01 | Deletes and uses "Undo" within the snackbar | RQ5 |
+| T4 | Twice as many guests: how much cottage cheese? | S06 | "×2" → S07, reads 1000 g; then "Сбросить" or "×1" → S06 | Names 1000 g and returns to the original amounts | RQ3 |
+| T5 | What does the "!" mark mean? Deal with the "Манник" recipe | S01 | "Манник" card → S08 → reads the reason → "✓ Проверено" → S08b | Explains the mark and the reason in their own words, marks it reviewed, understands staying on the recipe and the "Review next?" prompt | RQ4 |
+| T6 | Delete this recipe… now get it back | S06 | Trash icon → S10 → "ОТМЕНИТЬ" → S01 | Deletes and uses "Undo" within the snackbar | RQ5 |
 | T7 | Delete several recipes at once | S01 | (says where) → moderator opens S11 → "Удалить (3)" → S10 | Understands the selection screen and the count on the button | RQ5 |
 | T8 | A recipe deleted days ago — find it; then empty the trash | S01 | "☰" → S05 → "Корзина" → S12 → "Восстановить"; "Очистить корзину" → S13 | Finds the trash and the restore action; explains what the dialog warns about | RQ5 |
-| T9 | Add a recipe from a screenshot with an AI model | S01 | "+" → S14 → explains 3 steps → "Вставить результат" → S15 → "Проверить" → S16 → "Импортировать (2)" | Retells the 3 steps; explains which recipes will be added and why «Манник» won't | RQ6 |
+| T9 | Add a recipe from a screenshot with an AI model | S01 | "+" → S14 → explains 3 steps → "Вставить результат" → S15 → "Проверить" → S16 → "Импортировать (2)" | Retells the 3 steps; explains which recipes will be added (Хинкали, Манник for review), how the inline duplicate toggle for Брауни works, and why Recipe 4 won't | RQ6 |
+| T10 | Switch UI to English *(optional)* | S01 | "☰" → S05 → "EN" → EN-S01 → "Абрикосовый пирог" → EN-S06 | Switches UI language cleanly; understands English UI labels while recipe text stays Russian (AC-18.2) | — |
 
-If time runs short, skip T3 and T7 (marked optional in the script). Task order is fixed: early tasks are simpler, and T5 and T6 rely on screens seen earlier.
+If time runs short, skip T3, T7 and T10 (marked optional in the script). Task order is fixed: early tasks are simpler, and T5 and T6 rely on screens seen earlier.
 
 ## What is measured
 
@@ -121,7 +122,8 @@ Each problem gets an ID (UT-01…), the screens and stories it affects, the part
 
 - [ ] Rename the Penpot file (currently "New File 2") and make a view-only share link to the prototype.
 - [ ] Open the link on a phone, test switching between the RU flows, and check every transition used in T1–T9 (including that browser chrome doesn't cut off the bottom "Манник" card on S01).
-- [ ] Pilot session with P0: check total timing (35–45 min), task wording, and flow switching; adjust what's needed. If the script or prototype changes after P0, do not include P0 in the P1–P5 totals.
+- [x] Pilot session with P0 (author dry-run, December 2026): caught flow-switching snag, unlinked `×1`, T4 follow-up wording, T2 wording, and product issues D-22…D-28; prototype and docs updated; P0 excluded from P1–P5 totals.
+- [ ] Re-create or refresh the Penpot view-only share link after updating flows, and verify jumping to `S04` and `S06` works smoothly on a phone.
 - [ ] Print or prepare the task cards from the script.
 - [ ] Prepare one notes sheet per participant from the templates.
 - [ ] Schedule 3–5 sessions within one week, so the prototype doesn't change between sessions.

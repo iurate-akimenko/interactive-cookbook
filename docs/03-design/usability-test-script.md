@@ -64,13 +64,13 @@ After each task ask the SEQ question:
 
 ### T2. Narrowing the list · start S01
 
-> Хочется испечь что-нибудь сладкое. Сделайте так, чтобы в списке остались только выпечка и десерты.
+> Хочется чего-нибудь к чаю. Сделайте так, чтобы в списке остались только выпечка и десерты.
 >
-> *You feel like baking something sweet. Make the list show only baking and desserts.*
+> *You'd like something sweet with tea. Make the list show only baking and desserts.*
 
 - When S03 opens: «Представьте, что вы уже выбрали „Выпечка“ и „Десерты“» *(Imagine you've already selected "Baking" and "Desserts")* — the two categories are pre-selected in the mock-up and not clickable.
 - Success: S03 opened, both categories understood as selected, "Показать 64" tapped (returns to the unfiltered S01; the task ends there).
-- On S03 ask: «Если выбраны две категории, что попадёт в список?» *(If two categories are selected, what will be in the list?)* — expected: either of them.
+- On S03 ask: «Если выбраны две категории, что попадёт в список и в каком порядке?» *(If two categories are selected, what will be in the list and in what order?)* — record whether they expect both (AND), either (OR), or full matches first (relevance).
 
 ### T3. Nothing found · start S04 · *optional*
 
@@ -91,8 +91,8 @@ The moderator opens S06 (flow `RU · T4/T6 (S06 Рецепт)`).
 > *You're going to make syrniki, but there will be twice as many guests as usual. How much cottage cheese will you need?*
 
 - Success: "×2" (→ S07), answers "1000 g / a kilo".
-- Then: «А теперь вернитесь к исходному рецепту» *(Now go back to the original recipe)* — "Сбросить" (→ S06).
-- **Follow-up:** «Если закрыть рецепт и открыть снова, какие будут количества?» *(If you close the recipe and open it again, what amounts will it show?)* — expected: the original ones.
+- Then: «А теперь вернитесь к исходному рецепту» *(Now go back to the original recipe)* — "Сбросить" or "×1" (→ S06).
+- **Follow-up (verbal only):** «Ничего сейчас не нажимайте — как вы думаете, если закрыть этот рецепт и открыть его завтра, какие будут количества?» *(Don't tap anything now — if you close this recipe and open it tomorrow, what amounts do you think it will show?)* — expected: the original ones.
 
 ### T5. A strange mark · start S01
 
@@ -101,9 +101,9 @@ The moderator opens S06 (flow `RU · T4/T6 (S06 Рецепт)`).
 > *Some recipes in the list have a mark with an exclamation point. What do you think it means? Deal with the "Mannik" recipe.*
 
 - Ask about the mark *before* they open the recipe; record the guess.
-- Success: opens "Манник" (→ S08), explains the reason in their own words, taps "✓ Проверено" (→ S01).
-- **Follow-up:** «Что изменится после нажатия на эту кнопку?» *(What will change after you tap this button?)* — expected: the mark disappears; the recipe text doesn't change.
-- Note whether they look at the original text below and whether they want to fix the recipe instead. The "Исходный текст" button inside the banner isn't linked: if they tap it, let them know they can scroll down to see the original text, and don't count the hotspot flash as a wrong tap or a hint.
+- Success: opens "Манник" (→ S08), explains the reason in their own words, taps "✓ Проверено" (→ S08b).
+- **Follow-up on S08b:** «Что изменилось на экране? И что будет, если нажать „Да, следующий“ или „Нет, остаться“?» *(What changed on the screen? And what happens if you tap "Yes, next" or "No, stay"?)* — expected: the warning is gone, original text collapsed, scaling unlocked; stays on the recipe or moves to the next unreviewed one.
+- Note whether they notice that scaling is locked before review and whether they want to edit the recipe first. "Править" and "Оригинал" inside the banner aren't linked: if they tap "Оригинал", let them know they can scroll down to see the original text, and don't count the hotspot flash as a wrong tap or a hint.
 
 ### T6. Deleting by mistake · start S06
 
@@ -119,7 +119,7 @@ After S10 appears, right away:
 >
 > *Oops, you've changed your mind. Bring it back.*
 
-- Success: "⋮" → "Удалить" → "ОТМЕНИТЬ".
+- Success: Trash icon in the top bar (→ S10) → "ОТМЕНИТЬ" (→ S01).
 - **Follow-up:** «А если бы вы заметили это только через час?» *(What if you noticed it only an hour later?)* — do they know about the trash?
 
 ### T7. A big clean-up · start S01 · *optional*
@@ -148,10 +148,19 @@ After S10 appears, right away:
 >
 > *You have a screenshot of a khinkali recipe from Instagram in your gallery. Add this recipe to the book. You can use a chatbot such as ChatGPT.*
 
-- Success: "+" (→ S14). Ask them to retell the 3 steps in their own words before tapping anything. "Копировать промпт" isn't linked: if they tap it, don't count the hotspot flash as a wrong tap or a hint.
+- Success: "+" (→ S14). Ask them to retell the 3 steps in their own words before tapping anything. "Копировать" and "Посмотреть" aren't linked: if they tap them, don't count the hotspot flash as a wrong tap or a hint.
 - «Представьте, что вы распознали в чат-боте сразу несколько скриншотов и скопировали ответ» *(Imagine you've recognised several screenshots in the chatbot and copied the answer)* — "Вставить результат" (→ S15) → "Проверить" (→ S16).
-- **Follow-up on S16:** «Что сейчас произойдёт с каждым рецептом? Почему с манником так?» *(What will happen to each recipe now? Why is Mannik like that?)* Then "Импортировать (2)".
+- **Follow-up on S16:** «Что сейчас произойдёт с каждым рецептом? Чем отличаются „Манник“, „Брауни“ и рецепт 4? И что изменится, если включить переключатель под „Брауни“?» *(What will happen to each recipe now? What is the difference between "Mannik", "Brownie" and Recipe 4? And what changes if you turn on the toggle under "Brownie"?)* Then "Импортировать (2)".
 - Note: do they understand what a "промпт" (prompt) is; would they actually do this with a chatbot.
+
+### T10. English interface · start S01 · *optional*
+
+> Представьте, что вы хотите переключить интерфейс книги на английский язык. Сделайте это и откройте любой рецепт.
+>
+> *Imagine you want to switch the book's interface to English. Do that and open any recipe.*
+
+- Success: "☰" (→ S05) → "EN" (→ EN-S01) → taps "Абрикосовый пирог" (→ EN-S06) or "Манник" (→ EN-S08).
+- **Follow-up:** «Всё ли понятно в английском интерфейсе? Нормально ли, что текст самого рецепта остался на русском?» *(Is everything clear in the English UI? Is it OK that the recipe text itself stayed in Russian?)* — checks AC-18.2.
 
 ## Final questions (5–10 min)
 
@@ -177,7 +186,7 @@ To read aloud and leave in front of the participant (printed, or in a chat messa
 
 ---
 
-**Задание 2.** Хочется испечь что-нибудь сладкое. Сделайте так, чтобы в списке остались только выпечка и десерты.
+**Задание 2.** Хочется чего-нибудь к чаю. Сделайте так, чтобы в списке остались только выпечка и десерты.
 
 ---
 
@@ -206,5 +215,9 @@ To read aloud and leave in front of the participant (printed, or in a chat messa
 ---
 
 **Задание 9.** У вас в галерее есть скриншот рецепта хинкали из Инстаграма. Добавьте этот рецепт в книгу. Можно пользоваться чат-ботом, например ChatGPT.
+
+---
+
+**Задание 10 *(дополнительно)*.** Переключите интерфейс книги на английский язык и откройте любой рецепт.
 
 ---

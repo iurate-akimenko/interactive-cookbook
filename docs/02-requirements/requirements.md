@@ -75,7 +75,7 @@ The MVP covers search, cleaning up the collection, moving recipes in via an AI m
 As a user, I want to see a list of my recipes so that I can choose what to cook.
 
 - **AC-01.1** The list shows all recipes except those in the trash. A recipe card shows the title, categories, a favourite icon and a "Needs review" icon.
-- **AC-01.2** By default the list is sorted alphabetically by title. A "Newest first" sort by date added is available.
+- **AC-01.2** By default the list is sorted alphabetically A–Z by title. Z–A and "Newest first" (by date added) sorts are also available.
 - **AC-01.3** The number of recipes in the current results is shown above the list.
 - **AC-01.4** If there are no recipes, a hint is shown with "Load recipe database" and "Add recipe" buttons. If nothing matches the query, "Nothing found" is shown: when filters are active, "Reset filters" clears categories/marks while keeping the search query, and "Reset all" clears both search and filters.
 
@@ -100,7 +100,7 @@ As a user, I want to enter several ingredients I have at home and see recipes th
 
 As a user, I want to narrow the list by categories and marks so that I find what I need faster.
 
-- **AC-04.1** The category filter allows several categories. A recipe matches if it has at least one of them. There is a separate "No category" option.
+- **AC-04.1** The category filter allows several categories. Results are ranked by relevance: recipes matching **all** selected categories appear first, followed by recipes matching fewer (at least one) of the selected categories. There is a separate "No category" option.
 - **AC-04.2** There are "Favourites" and "Needs review" filters.
 - **AC-04.3** Different filters combine using AND.
 - **AC-04.4** Active filters are shown above the list and can be reset with one button.
@@ -155,7 +155,7 @@ As a user, I want to delete unnecessary recipes, including in bulk, and be able 
 As a user, I want to see which recognised recipes are worth checking and why, so that I can clean up the collection.
 
 - **AC-09.1** A recipe flagged "Needs review" has an icon on its card, and its screen shows a review banner with the reasons in plain words (e.g. "No cooking steps", "Some ingredients have no quantity", "Suspicious number — compare with the original text") and actions: "Reviewed", "Edit" and "Original text".
-- **AC-09.2** The "Needs review" filter button shows the number of such recipes.
+- **AC-09.2** The "Needs review" filter chip (with its `!` icon serving as the indicator, without a number) and the "Needs review" toggle in the Filters sheet are shown only while at least one recipe needs review; when 0 recipes need review, both are hidden. While the filter is active, the exact count of unreviewed recipes is displayed above the recipe list.
 - **AC-09.3** Tapping "Reviewed" removes the flag, clears the reasons, collapses the original text behind a button/spoiler and **keeps the user on the current recipe screen**. When the recipe was opened from an active "Needs review" filter session and more unreviewed recipes remain, a prompt asks "Review next? Yes / No" so the user can move straight to the next flagged recipe or stay on the current one.
 - **AC-09.4** Editing alone does not remove the flag. The edit form has a "Recipe reviewed" checkbox, unchecked by default.
 - **AC-09.5** While `needs_review` is true, ingredient scaling is disabled (AC-06.2).
@@ -189,12 +189,15 @@ As a user, I want to fix recipes, especially after recognition, and add my own n
 As a user, I want to load recipes from JSON so that I can restore a recipe database backup or add recipes recognised by an AI model.
 
 - **AC-12.1** Two separate entry points: "Load recipe database" in the menu (choosing a `.json` database file) and "Paste result" inside "Add recipe → Recognise from a screenshot" (pasting JSON text from an AI chat).
-- **AC-12.2** Accepted: the `cookbook-export` format (see "Data model"), a single recipe or an array of recipes without the wrapper. A Markdown code fence around the JSON (` ```json … ``` `), in which AI models usually return answers, is ignored.
-- **AC-12.3** Each recipe is checked before saving. The preview shows how many recipes are new, how many match existing ones (by `id` or as a possible duplicate), how many have structural errors, and the list of titles.
-- **AC-12.4** Only structural/schema errors block import (invalid JSON, missing title, wrong field types); for each rejected recipe, its number, title (if present) and the problem are shown in plain words, and "Import valid (N)" saves the rest. Content or numeric anomalies (such as an inverted range "from" > "to" or an unrecognised unit) do NOT block import: the affected amount/unit is set to `null` (preserving `raw`) and the recipe is imported with `needs_review: true` and the corresponding reason code.
+- **AC-12.2** Accepted: the `cookbook-export` format (see "Data model"), a single recipe or an array of recipes without the wrapper. Common AI-chat formatting noise — Markdown code fences (` ```json … ``` `), surrounding prose, trailing commas and smart quotes — is stripped automatically before parsing.
+- **AC-12.3** Each recipe is checked before saving. The preview shows how many recipes are new, how many are possible duplicates (or match by `id`), how many have broken structure, and the list of titles with status icons on the right.
+- **AC-12.4** Import errors are handled in three tiers:
+  - **Missing title in otherwise valid JSON:** does not discard the recipe — the user is prompted to enter a title (or it loads as "Untitled" with `needs_review`).
+  - **Numeric or unit anomalies** (inverted range "from" > "to", unrecognised unit): do NOT block import — the affected amount/unit is set to `null` (preserving `raw`) and the recipe imports with `needs_review: true` and the reason code.
+  - **Broken JSON structure** (truncated model reply, invalid syntax, empty/non-object entry): cannot be imported; shown with a plain-language reason ("Broken JSON structure — model reply was cut off or copied incompletely") and a way back to paste; "Import valid (N)" saves the rest.
 - **AC-12.5** Two duplicate cases are handled distinctly:
-  - **Same `id`** (e.g. loading a backup or re-running conversion, including recipes in the trash): left unchanged by default; the "Replace existing" option is off by default.
-  - **Possible duplicate without matching `id`** (same normalised title or ≥80% matching ingredients): highlighted in the preview with a choice per recipe — **Skip** or **Add as "Title (2)"** (sequential number; the user is explicitly notified of the renamed title).
+  - **Same `id`** (e.g. loading a backup or re-running conversion, including recipes in the trash): left unchanged by default; a "Replace existing" option is off by default.
+  - **Possible duplicate without matching `id`** (same normalised title or ≥80% matching ingredients): shown in a card with an inline toggle directly underneath ("Similar to «Брауни» · will be skipped"). Turning the toggle on switches the status line to "Will be saved as «Брауни 2»", choosing the next free sequential number (`max + 1` across active recipes and trash, e.g. `Брауни 4` if `Брауни 2` and `Брауни 3` already exist) and notifying the user of the numbered title.
 - **AC-12.6** A recipe without `id` gets a new one; without a source — source "import". Favourite mark, personal note and review flag are taken from the file.
 
 ### US-13. Saving the recipe database (backup)
@@ -249,7 +252,7 @@ As a user without autosave (for example in Firefox), I want the book to remind m
 As a user, I want to choose the UI language and see the state of my data.
 
 - **AC-18.1** The UI language is Russian or English. Default: Russian if the browser language is Russian, otherwise English. The choice is saved.
-- **AC-18.2** Switching language without a reload changes all labels: buttons, categories, units, review reasons, help, prompt. Recipe text itself is not translated.
+- **AC-18.2** Switching language without a reload changes all labels: buttons, categories, units, review reasons, help, prompt. Recipe text itself is not translated. In Russian UI strings, the letter "ё" is always preserved properly ("ё" = "е" equivalence applies strictly to search matching).
 - **AC-18.3** Settings show: autosave status and file name, last export date, persistent storage status, number of recipes in the book and in the trash, app and schema versions.
 
 ## Data model
