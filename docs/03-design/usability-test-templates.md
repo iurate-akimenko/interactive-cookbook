@@ -30,7 +30,8 @@ What they noticed · what they missed · quotes
 | T6 Delete + undo |  |  |  |  |  | "An hour later": … |
 | T7 Bulk delete (opt.) |  |  |  |  |  | Where they'd look: … |
 | T8 Trash |  |  |  |  |  | Emptying is permanent: … |
-| T9 Add via AI |  |  |  |  |  | 3 steps retold: … · import check: … |
+| T9 Add via AI |  |  |  |  |  | 3 steps retold: … · import check (Mannik / Brownie / Recipe 4): … |
+| T10 English UI (opt.) |  |  |  |  |  | Labels clear / Russian recipe text OK: … |
 
 ## Observations per task
 ### T1
@@ -54,17 +55,17 @@ After the pilot session, note separately before running P1–P5:
 - Total duration (target 35–45 min) and which tasks ran long.
 - Any task wording or moderator prompt that confused the participant or gave away a button label.
 - Technical snags on the phone: flow switching (`RU · T3`, `RU · T4/T6`), hotspot flashes, or browser chrome covering bottom items (e.g. "Манник" on S01).
-- Decision: if the script or prototype changes after P0, keep P0 notes for reference only and exclude P0 from the P1–P5 results sheet.
+- Decision: if the script or prototype changes after P0, keep P0 notes for reference only and report P0 changes separately from the P1 verification session.
 
-## Results sheet (all participants)
+## Results sheet
 
-Fill in after the last session; it feeds the report.
+Fill in after the session; it feeds the report (for a single external participant `P1`, use one result column; add columns if more sessions are run later).
 
 ```markdown
-| Task | P1 | P2 | P3 | P4 | P5 | Success S | SEQ median |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | S / 6 |  |  |  |  | n of 5 |  |
-| … |  |  |  |  |  |  |  |
+| Task | P1 (Result / SEQ) | Key observation |
+| --- | --- | --- |
+| T1 | S / 6 | … |
+| … |  |  |
 ```
 
 Cell format: result / SEQ, for example `H / 4`.
@@ -115,5 +116,5 @@ What participants expected, and the decision.
 Keep these when moving to hi-fi.
 
 ## Limitations
-Sample, prototype limitations (no typing, no long press, hotspot hints), moderator is the author.
+Single external participant (P1) following author pilot (P0), prototype limitations (no typing, no long press, hotspot hints), moderator is the author.
 ```

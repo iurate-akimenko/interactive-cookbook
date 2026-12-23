@@ -37,22 +37,21 @@ The requirements are a draft until real people try the product: the requirements
 
 ## Participants
 
-**Number:** 5 (minimum 3), plus 1 pilot. Five people usually reveal most serious problems in a small interface; the goal is to find problems, not to measure.
+**Number:** 1 external participant (**P1**), following the author's pilot (**P0**).
+
+Originally 3–5 participants were planned (classic small-sample qualitative testing). Because this app is primarily a personal tool for the author and the pilot (`P0`) already uncovered the major structural issues (leading to decisions `D-22…D-31` and a full prototype revision), the follow-up test is intentionally scoped to **1 fresh external participant** to verify the revised flows with an unbiased pair of eyes without stalling the project. This scope trade-off is stated openly as a limitation in the test report, matching the approach taken in [survey-results.md](../01-research/survey-results.md#limitations).
 
 **Who (screener):**
 
 | Criterion | Required |
 | --- | --- |
-| Cooks at least several times a week | Yes — the target Collector persona |
-| Keeps saved recipes in at least 2 places (screenshots, saved posts, notes, bookmarks, chats) | Yes |
-| Has at least ~30 saved recipes | Preferably; record the number |
+| Cooks at least several times a week | Yes — close to the target Collector persona |
+| Keeps saved recipes in at least 2 places (screenshots, saved posts, notes, bookmarks, chats) | Preferably |
 | Has an Android phone | No (the prototype opens in any browser); record it |
 | Has used an AI chat model (ChatGPT, Claude, Gemini…) | No; record it — it matters for T9 |
 | Has seen the prototype or discussed the app's design | Excludes |
 
-**Recruiting.** Survey respondents who agreed to a follow-up (question 11) may take part, but at least 2 participants should be new people: answers from R1–R5 were very similar in wording (see [survey limitations](../01-research/survey-results.md#limitations)). The author (R0) does not take part. The pilot participant can be anyone who cooks.
-
-Participants are coded P1–P5 (the pilot is P0). Codes are not linked to survey codes in published documents.
+The participant is coded **P1** (the pilot is **P0**). Codes are not linked to survey codes in published documents.
 
 ## Format
 
@@ -92,7 +91,7 @@ If time runs short, skip T3, T7 and T10 (marked optional in the script). Task or
 | Quotes | Verbatim, especially surprise, doubt, "I expected…" | — |
 | Time on task | From the recording, for reference only | Seconds; not compared between participants (think-aloud slows people down) |
 
-With 3–5 participants, results are reported as counts ("3 of 5"), not percentages, the same as in the survey.
+With a single external participant (`P1`), results are reported qualitatively (observations, quotes and per-task outcomes), not as statistics.
 
 ## From observations to decisions
 
@@ -107,26 +106,27 @@ Each problem gets an ID (UT-01…), the screens and stories it affects, the part
 
 **Decision rules:**
 
-- Severity 3–4, or the same problem in 2 or more participants → fix in the design before hi-fi.
+- Severity 3–4 in `P1` → fix in the design before hi-fi.
+- Severity 1–2 → weigh against the personal/MVP scope and fix if cheap.
 - A problem that changes a story or an acceptance criterion → update [requirements.md](../02-requirements/requirements.md) and log the reason in the [decision log](../02-requirements/decision-log.md).
-- RQ1 also closes the open question on morphology in ingredient search: if at least 2 participants expect "курица" to find "куриное филе", stem matching or synonyms move into the MVP.
+- RQ1 also closes the open question on morphology in ingredient search: `P0` already strongly expected "курица" to find "куриное филе"; if `P1` agrees (or both confirm), stem matching or synonyms move into the MVP.
 - Wishes for new features are recorded but don't enter the MVP automatically; they are weighed against the MVP scope like the survey wishes were.
 
 ## Ethics and data
 
 - Verbal consent before the session: what is recorded, why, that the prototype is being tested and not the person, and that they can stop at any time.
-- Recordings and raw notes stay with the author and are not published, like the raw survey answers. Published: the aggregated results, problems and short translated quotes signed P1–P5.
+- Recordings and raw notes stay with the author and are not published, like the raw survey answers. Published: the test report with findings, problems and short translated quotes signed `P1` (plus a transparent summary of what `P0` caught beforehand).
 - Recordings are deleted after the report is finished.
 
 ## Preparation checklist
 
 - [ ] Rename the Penpot file (currently "New File 2") and make a view-only share link to the prototype.
 - [ ] Open the link on a phone, test switching between the RU flows, and check every transition used in T1–T9 (including that browser chrome doesn't cut off the bottom "Манник" card on S01).
-- [x] Pilot session with P0 (author dry-run, December 2026): caught flow-switching snag, unlinked `×1`, T4 follow-up wording, T2 wording, and product issues D-22…D-28; prototype and docs updated; P0 excluded from P1–P5 totals.
+- [x] Pilot session with P0 (author dry-run, December 2026): caught flow-switching snag, unlinked `×1`, T4 follow-up wording, T2 wording, and product issues D-22…D-28; prototype and docs updated; P0 kept separate from P1.
 - [ ] Re-create or refresh the Penpot view-only share link after updating flows, and verify jumping to `S04` and `S06` works smoothly on a phone.
-- [ ] Print or prepare the task cards from the script.
-- [ ] Prepare one notes sheet per participant from the templates.
-- [ ] Schedule 3–5 sessions within one week, so the prototype doesn't change between sessions.
+- [ ] Prepare the task cards from the script (ready to copy-paste in chat or read aloud).
+- [ ] Prepare the `P1` notes sheet from the templates.
+- [ ] Run 1 external verification session (`P1`) on the updated prototype.
 
 ## Deliverables
 
