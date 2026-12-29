@@ -1,4 +1,4 @@
-# Requirements: Interactive Cookbook
+# Requirements: Cook Note (Interactive Cookbook)
 
 **Version:** 1.0 · December 2026 · **Status:** finalised after the prototype usability test ([usability-test-report.md](../03-design/usability-test-report.md))
 
@@ -383,5 +383,5 @@ Every MVP story is grounded in a hypothesis or a research finding. The next link
 - [ ] **File write permission between sessions.** Check on a real phone with Chrome before building US-16, using a minimal prototype: does permission need to be confirmed at every launch?
 - [ ] **Demo server (stage 2).** Build it or not — decide after the MVP.
 - [x] **Conversion spec.** Updated to schema v1.0: `categories` instead of `tags`, categories assigned from the list, new fields `personal_note: null` and `deleted_at: null`.
-- [ ] **App name.** Needed for the PWA manifest and the design.
+- [x] **App name.** Chosen: **Cook Note** (dark notebook cover + warm paper pages, subtle *Death Note* / L motif; see `D-37`).
 - [x] **Prototype usability test.** Completed (P0 pilot + P1 external verification); findings documented in [usability-test-report.md](../03-design/usability-test-report.md) and incorporated into v1.0 requirements (`D-22…D-36`).

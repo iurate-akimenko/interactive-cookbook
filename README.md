@@ -1,6 +1,6 @@
-# Interactive Cookbook
+# Cook Note
 
-*Working title.* A personal recipe book for Android that works offline, keeps your data on your phone and lets an AI model do the typing.
+A personal offline-first recipe book PWA for Android — styled as a dark-cover notebook with warm paper pages (and a playful nod to *Death Note*) — that keeps your data on your phone and lets an AI model do the typing.
 
 > **Portfolio project.** Built end to end by a QA engineer to show the full product cycle — user research, requirements, design, development and testing — with every requirement traceable from a research finding to an automated test.
 
@@ -51,7 +51,7 @@ The project follows a design thinking process. Ideas formed before the research 
 | | [Interview guide](docs/01-research/interview-guide.md) | Done |
 | | [Survey results: hypotheses, personas, POV, impact on requirements](docs/01-research/survey-results.md) | Done |
 | Requirements | [Requirements: 18 user stories with acceptance criteria, data model, NFRs, traceability](docs/02-requirements/requirements.md) | Done (v1.0) |
-| | [Decision log](docs/02-requirements/decision-log.md) | Ongoing (`D-01…D-36`) |
+| | [Decision log](docs/02-requirements/decision-log.md) | Ongoing (`D-01…D-37`) |
 | | [Initial data conversion spec](docs/02-requirements/recipe-conversion-spec.md) | Done |
 | Data | [Demo recipe set: 30 cleaned recipes with sources](data/demo/README.md) | Done |
 | Design | Penpot prototypes: low-fi wireframes (16 RU + 6 EN) & hi-fi prototype (20 screens + design system) | Done |
