@@ -1,6 +1,6 @@
 # Requirements: Interactive Cookbook
 
-**Version:** 1.0 draft · December 2026 · **Status:** to be finalised after the prototype usability test
+**Version:** 1.0 · December 2026 · **Status:** finalised after the prototype usability test ([usability-test-report.md](../03-design/usability-test-report.md))
 
 ## Product overview
 
@@ -74,10 +74,10 @@ The MVP covers search, cleaning up the collection, moving recipes in via an AI m
 
 As a user, I want to see a list of my recipes so that I can choose what to cook.
 
-- **AC-01.1** The list shows all recipes except those in the trash. A recipe card shows the title, categories, a favourite icon and a "Needs review" icon.
+- **AC-01.1** The list shows all recipes except those in the trash. A recipe card shows the title, categories, a favourite icon and a "Needs review" icon. The "Add recipe" (`+`) action sits in the top-right app bar rather than as a bottom FAB (D-32).
 - **AC-01.2** By default the list is sorted alphabetically A–Z by title. Z–A and "Newest first" (by date added) sorts are also available.
 - **AC-01.3** The number of recipes in the current results is shown above the list.
-- **AC-01.4** If there are no recipes, a hint is shown with "Load recipe database" and "Add recipe" buttons. If nothing matches the query, "Nothing found" is shown: when filters are active, "Reset filters" clears categories/marks while keeping the search query, and "Reset all" clears both search and filters.
+- **AC-01.4** If there are no recipes, a hint is shown with "Load recipe database" and "Add recipe" buttons. If nothing matches the query, "Nothing found" is shown along with clearly visible active filter chips: when filters are active, "Reset filters" clears categories/marks while keeping the search query, and "Reset all" clears both search and filters.
 
 ### US-02. Search by title
 
@@ -91,9 +91,9 @@ As a user, I want to find a recipe by part of its title so that I don't have to 
 
 As a user, I want to enter several ingredients I have at home and see recipes that contain all of them.
 
-- **AC-03.1** Ingredients are added as separate chips. Any chip can be removed.
-- **AC-03.2** A recipe matches if, for every added chip, it has an ingredient whose name contains the chip text. Comparison is case-insensitive, "ё" = "е". Uncommitted text currently being typed filters only the suggestion list, not the recipe list.
-- **AC-03.3** While typing a chip, suggestions come from ingredient names present in the book.
+- **AC-03.1** Ingredients are added as separate chips. Any chip can be removed. During active ingredient search, the screen provides a visible exit back to the full list (`←` back arrow in the app bar and a "Clear" control, D-33).
+- **AC-03.2** A recipe matches if, for every added chip, it has an ingredient whose name matches the chip by substring or Russian stem/root normalisation (so e.g. "курица" also matches "куриное филе", D-33). Comparison is case-insensitive, "ё" = "е". Uncommitted text currently being typed filters only the suggestion list, not the recipe list.
+- **AC-03.3** While typing a chip, suggestions come from ingredient names present in the book, including root/stem matches (e.g. typing "куриц" suggests "куриное филе", "куриные бёдра").
 - **AC-03.4** Ingredient search combines with title search and filters using AND.
 
 ### US-04. Filters
@@ -146,8 +146,8 @@ As a user, I want to delete unnecessary recipes, including in bulk, and be able 
 - **AC-08.2** A long press on a card enters selection mode with "Select all" (all recipes in the current results) and "Delete (N)", where N is the number selected.
 - **AC-08.3** A recipe in the trash does not appear in the list, search, favourites or ingredient suggestions.
 - **AC-08.4** The "Trash" screen shows deleted recipes with the deletion date, most recently deleted first, and their total number.
-- **AC-08.5** "Restore" brings the recipe back with all its data, including the favourite mark and personal note.
-- **AC-08.6** "Empty trash" asks for confirmation showing the number of recipes and stating that the autosave file will be updated (overwritten without those recipes, never deleted). After confirmation the recipes are deleted permanently and the autosave file is rewritten.
+- **AC-08.5** "Restore" brings the recipe back with all its data, including the favourite mark and personal note, and shows a brief confirmation toast "Recipe restored" (D-34).
+- **AC-08.6** "Empty trash" asks for confirmation showing the number of recipes and stating that the autosave file will be updated (overwritten without those recipes, never deleted). After confirmation the recipes are deleted permanently, the autosave file is rewritten and a brief confirmation "Trash emptied" is shown.
 - **AC-08.7** The trash is never emptied automatically.
 
 ### US-09. Reviewing recognised recipes
@@ -188,9 +188,9 @@ As a user, I want to fix recipes, especially after recognition, and add my own n
 
 As a user, I want to load recipes from JSON so that I can restore a recipe database backup or add recipes recognised by an AI model.
 
-- **AC-12.1** Two separate entry points: "Load recipe database" in the menu (choosing a `.json` database file) and "Paste result" inside "Add recipe → Recognise from a screenshot" (pasting JSON text from an AI chat).
+- **AC-12.1** Two separate entry points: "Load recipe database" in the menu (choosing a `.json` database file) and "Paste result" inside "Add recipe → Recognise from a screenshot" (pasting JSON text from an AI chat only — no file picker on the AI-paste screen, D-35).
 - **AC-12.2** Accepted: the `cookbook-export` format (see "Data model"), a single recipe or an array of recipes without the wrapper. Common AI-chat formatting noise — Markdown code fences (` ```json … ``` `), surrounding prose, trailing commas and smart quotes — is stripped automatically before parsing.
-- **AC-12.3** Each recipe is checked before saving. The preview shows how many recipes are new, how many are possible duplicates (or match by `id`), how many have broken structure, and the list of titles with status icons on the right.
+- **AC-12.3** Each recipe is checked before saving. The preview shows how many recipes are new, how many are possible duplicates (or match by `id`), and how many **won't import** ("не загрузится", due to broken structure), along with a consistent list of recipe cards and right-aligned status icons. After tapping "Import", a brief confirmation toast summarises the result (e.g. "Added 2 recipes (1 to check)" or "Added 2 recipes", D-34).
 - **AC-12.4** Import errors are handled in three tiers:
   - **Missing title in otherwise valid JSON:** does not discard the recipe — the user is prompted to enter a title (or it loads as "Untitled" with `needs_review`).
   - **Numeric or unit anomalies** (inverted range "from" > "to", unrecognised unit): do NOT block import — the affected amount/unit is set to `null` (preserving `raw`) and the recipe imports with `needs_review: true` and the reason code.
@@ -212,8 +212,8 @@ As a user, I want to save the whole recipe database to a file so that I can make
 
 As a user, I want to move a recipe from a screenshot without typing: give the screenshot to an AI model and paste the result into the book.
 
-- **AC-14.1** The "+" ("Add recipe") screen offers only "Recognise from a screenshot" (three-step instructions) and "Add manually" — file-based database backups live in the menu (US-12, US-13). Step 1 provides both "Copy prompt" and "View prompt" (which displays the full prompt text with a "Copy prompt" button inside). Step 3 directs the user to tap "Paste result" below to open the paste field.
-- **AC-14.2** The prompt is built from the same schema version that validates import. It contains the rules (invent nothing, don't correct numbers, flag anything doubtful, split several recipes on one screenshot, put any yield mentioned in the original text into `personal_note`), the unit and category lists and an example result.
+- **AC-14.1** The "+" ("Add recipe") screen offers only "Recognise from a screenshot" (three-step instructions, noting to prepare a screenshot) and "Add manually" — file-based database backups live in the menu (US-12, US-13). Step 1 provides both "Copy prompt" (showing a brief "Prompt copied" toast) and "View prompt" (which displays the full prompt text with a "Copy prompt" button inside). Step 3 directs the user to tap "Paste result" below to open the text-only paste screen.
+- **AC-14.2** The prompt is built from the same schema version that validates import. It contains the rules (invent nothing, don't correct numbers, flag anything doubtful, split several recipes on one screenshot, put any yield mentioned in the original text into `personal_note`, keep split-usage quantities in `steps` rather than `ingredient.note`), the unit and category lists and an example result.
 - **AC-14.3** The prompt is in the UI language; recipes are saved in their original language.
 - **AC-14.4** After copying the prompt, a "Paste result" button opens the paste-JSON screen (US-12).
 - **AC-14.5** Automated test: the example result from the prompt passes import validation without errors.
@@ -252,7 +252,7 @@ As a user without autosave (for example in Firefox), I want the book to remind m
 As a user, I want to choose the UI language and see the state of my data.
 
 - **AC-18.1** The UI language is Russian or English. Default: Russian if the browser language is Russian, otherwise English. The choice is saved.
-- **AC-18.2** Switching language without a reload changes all labels: buttons, categories, units, review reasons, help, prompt. Recipe text itself is not translated. In Russian UI strings, the letter "ё" is always preserved properly ("ё" = "е" equivalence applies strictly to search matching).
+- **AC-18.2** Switching language without a reload changes all labels: buttons, categories, units, review reasons, help, prompt (in English, the review filter/status uses "To check", D-36). Recipe text itself is not translated; next to the `RU | EN` language switcher a short bilingual notice explains this in both languages (*"Будет переведён только интерфейс, рецепты останутся без изменений / Only the interface will be translated; recipes stay as written"*). In Russian UI strings, the letter "ё" is always preserved properly ("ё" = "е" equivalence applies strictly to search matching).
 - **AC-18.3** Settings show: autosave status and file name, last export date, persistent storage status, number of recipes in the book and in the trash, app and schema versions.
 
 ## Data model
@@ -379,9 +379,9 @@ Every MVP story is grounded in a hypothesis or a research finding. The next link
 
 ## Open questions
 
-- [ ] **Morphology in ingredient search.** Substring search for "курица" (chicken) won't find "куриное филе" (chicken fillet). MVP uses substring matching plus suggestions from the book (AC-03.3). Whether stems or a synonym dictionary are needed will be decided after the usability test.
+- [x] **Morphology in ingredient search.** Closed by usability testing (P0 and P1 both expected "курица" to match "куриное филе" via autocomplete). Russian stem/root normalisation is included in the MVP (`AC-03.2`, `AC-03.3`, `D-33`).
 - [ ] **File write permission between sessions.** Check on a real phone with Chrome before building US-16, using a minimal prototype: does permission need to be confirmed at every launch?
 - [ ] **Demo server (stage 2).** Build it or not — decide after the MVP.
 - [x] **Conversion spec.** Updated to schema v1.0: `categories` instead of `tags`, categories assigned from the list, new fields `personal_note: null` and `deleted_at: null`.
 - [ ] **App name.** Needed for the PWA manifest and the design.
-- [ ] **Prototype usability test.** Its results may change stories and criteria; requirements are finalised after it.
+- [x] **Prototype usability test.** Completed (P0 pilot + P1 external verification); findings documented in [usability-test-report.md](../03-design/usability-test-report.md) and incorporated into v1.0 requirements (`D-22…D-36`).

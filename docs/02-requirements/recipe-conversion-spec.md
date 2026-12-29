@@ -196,7 +196,7 @@ What stays: what the dish is like, serving and storage tips, substitutions, warn
     - `соль по вкусу`
     - `соль` (name only, no quantity)
 - Ranges: `400-450`, `400–450`, `400—450` → `{min: 400, max: 450}`.
-- `name` is in the nominative case: "муки" → "мука", "растительного масла" → "растительное масло". Qualifiers go to `note`: "вода комнатной температуры" → name "вода", note "комнатной температуры". Percentages stay in the name: "уксус 9%".
+- `name` is in the nominative case: "муки" → "мука", "растительного масла" → "растительное масло". Qualifiers go to `note`: "вода комнатной температуры" → name "вода", note "комнатной температуры". Percentages stay in the name: "уксус 9%". **Do not put split-usage quantities in `note`** (e.g. "2 ст. л. в тесто, 2 для панировки"): `note` text does not scale when the user multiplies a recipe, so split-usage directions belong in `steps` (D-36).
 - **Seasonings without a quantity** (salt, pepper, spices, herbs, sugar and vanilla "по вкусу") and any ingredient marked "по вкусу": `to_taste: true`, `amount: null`, no flag.
 - **Other ingredients without a quantity** (e.g. "Манная крупа"): `amount: null`, flag `missing_amounts`.
 

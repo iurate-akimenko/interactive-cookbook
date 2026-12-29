@@ -36,8 +36,8 @@ flowchart LR
 
     classDef done fill:#d4edda,stroke:#28a745,color:#000
     classDef todo fill:#f1f3f5,stroke:#adb5bd,color:#000
-    class R,Q done
-    class D,B,T todo
+    class R,Q,D done
+    class B,T todo
 ```
 
 The project follows a design thinking process. Ideas formed before the research were treated as hypotheses: the survey confirmed most of them, changed some requirements and led to three ideas being rejected. Rejected ideas and their reasons are kept in the decision log.
@@ -50,13 +50,13 @@ The project follows a design thinking process. Ideas formed before the research 
 | | [Survey](docs/01-research/survey.md) | Done |
 | | [Interview guide](docs/01-research/interview-guide.md) | Done |
 | | [Survey results: hypotheses, personas, POV, impact on requirements](docs/01-research/survey-results.md) | Done |
-| Requirements | [Requirements: 18 user stories with acceptance criteria, data model, NFRs, traceability](docs/02-requirements/requirements.md) | Draft, final after usability test |
-| | [Decision log](docs/02-requirements/decision-log.md) | Ongoing |
+| Requirements | [Requirements: 18 user stories with acceptance criteria, data model, NFRs, traceability](docs/02-requirements/requirements.md) | Done (v1.0) |
+| | [Decision log](docs/02-requirements/decision-log.md) | Ongoing (`D-01…D-36`) |
 | | [Initial data conversion spec](docs/02-requirements/recipe-conversion-spec.md) | Done |
 | Data | [Demo recipe set: 30 cleaned recipes with sources](data/demo/README.md) | Done |
-| Design | Penpot prototype: low-fi wireframes of the key flows (16 screens in Russian, 6 in English) | In progress |
-| | [Usability test plan](docs/03-design/usability-test-plan.md), [moderator script and task cards](docs/03-design/usability-test-script.md), [notes and report templates](docs/03-design/usability-test-templates.md) | Ready for pilot |
-| | Usability test report | Planned |
+| Design | Penpot prototypes: low-fi wireframes (16 RU + 6 EN) & hi-fi prototype (20 screens + design system) | Done |
+| | [Usability test plan](docs/03-design/usability-test-plan.md), [moderator script and task cards](docs/03-design/usability-test-script.md), [notes and report templates](docs/03-design/usability-test-templates.md) | Done |
+| | [Usability test report](docs/03-design/usability-test-report.md) | Done |
 | Testing | Test strategy, checklists, test cases, traceability matrix, bug reports (GitHub Issues), test summary report | Planned |
 
 ## Tech stack

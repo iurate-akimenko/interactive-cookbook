@@ -1,7 +1,7 @@
 # Usability test plan: low-fi prototype
 
-**Status:** ready for the pilot session · December 2026
-**Related:** [moderator script and task cards](usability-test-script.md) · [notes and report templates](usability-test-templates.md) · [requirements](../02-requirements/requirements.md) · [survey results](../01-research/survey-results.md)
+**Status:** completed (P0 pilot + P1 external verification) · December 2026
+**Related:** [usability test report](usability-test-report.md) · [moderator script and task cards](usability-test-script.md) · [notes and report templates](usability-test-templates.md) · [requirements](../02-requirements/requirements.md) · [survey results](../01-research/survey-results.md)
 
 ## Why this test
 
@@ -124,9 +124,9 @@ Each problem gets an ID (UT-01…), the screens and stories it affects, the part
 - [ ] Open the link on a phone, test switching between the RU flows, and check every transition used in T1–T9 (including that browser chrome doesn't cut off the bottom "Манник" card on S01).
 - [x] Pilot session with P0 (author dry-run, December 2026): caught flow-switching snag, unlinked `×1`, T4 follow-up wording, T2 wording, and product issues D-22…D-28; prototype and docs updated; P0 kept separate from P1.
 - [ ] Re-create or refresh the Penpot view-only share link after updating flows, and verify jumping to `S04` and `S06` works smoothly on a phone.
-- [ ] Prepare the task cards from the script (ready to copy-paste in chat or read aloud).
-- [ ] Prepare the `P1` notes sheet from the templates.
-- [ ] Run 1 external verification session (`P1`) on the updated prototype.
+- [x] Prepare the task cards from the script (ready to copy-paste in chat or read aloud).
+- [x] Prepare the `P1` notes sheet from the templates.
+- [x] Run 1 external verification session (`P1`) on the updated prototype (completed 2026-12-29; see [usability-test-report.md](usability-test-report.md)).
 
 ## Deliverables
 
